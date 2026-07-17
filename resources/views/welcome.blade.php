@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth overflow-x-hidden">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -46,7 +46,7 @@
         }
         .mesh-gradient {
             background-color: #ffffff;
-            background-image: 
+            background-image:
                 radial-gradient(at 10% 20%, rgba(236, 72, 153, 0.08) 0px, transparent 50%),
                 radial-gradient(at 90% 10%, rgba(59, 130, 246, 0.08) 0px, transparent 50%),
                 radial-gradient(at 50% 80%, rgba(99, 102, 241, 0.05) 0px, transparent 50%);
@@ -60,25 +60,27 @@
         }
     </style>
 </head>
-<body class="mesh-gradient font-sans text-slate-800 antialiased min-h-screen selection:bg-pink-200 selection:text-pink-900 overflow-x-hidden w-full">
+<body class="mesh-gradient font-sans text-slate-800 antialiased min-h-screen selection:bg-pink-200 selection:text-pink-900 relative">
 
     <!-- Glowing Background blobs for futuristic tech vibe -->
-    <div class="absolute top-0 left-1/4 -z-10 size-96 rounded-full bg-pink-300/20 blur-3xl filter animate-pulse" style="animation-duration: 8s;"></div>
-    <div class="absolute top-40 right-1/4 -z-10 size-[450px] rounded-full bg-blue-300/20 blur-3xl filter animate-pulse" style="animation-duration: 12s;"></div>
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
+        <div class="absolute top-0 left-1/4 size-96 rounded-full bg-pink-300/20 blur-3xl filter animate-pulse" style="animation-duration: 8s;"></div>
+        <div class="absolute top-40 right-1/4 size-[450px] rounded-full bg-blue-300/20 blur-3xl filter animate-pulse" style="animation-duration: 12s;"></div>
+    </div>
 
     <main class="relative">
         <!-- HEADER / NAVIGATION -->
         <header class="sticky top-0 z-50 glass-nav transition-all duration-300">
-            <div class="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-4">
-                <a href="/" class="inline-flex items-center gap-3 font-bold group">
-                    <div class="relative flex size-10 items-center justify-center rounded-xl bg-gradient-to-tr from-pink-500 to-indigo-600 text-white shadow-md shadow-indigo-200 transition group-hover:scale-105">
+            <div class="mx-auto flex w-full max-w-7xl items-center justify-between px-4 sm:px-6 py-3 sm:py-4">
+                <a href="/" class="inline-flex items-center gap-2 sm:gap-3 font-bold group">
+                    <div class="relative flex size-9 sm:size-10 items-center justify-center rounded-xl bg-gradient-to-tr from-pink-500 to-indigo-600 text-white shadow-md shadow-indigo-200 transition group-hover:scale-105">
                         <!-- Custom futuristic logo icon -->
-                        <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <svg class="size-4 sm:size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 7a5 5 0 100 10 5 5 0 000-10z" />
                         </svg>
                         <span class="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-pink-400 ring-2 ring-white"></span>
                     </div>
-                    <span class="text-xl tracking-tight font-extrabold bg-gradient-to-r from-slate-900 to-indigo-950 bg-clip-text text-transparent group-hover:opacity-95 transition">MENTARI</span>
+                    <span class="text-lg sm:text-xl tracking-tight font-extrabold bg-gradient-to-r from-slate-900 to-indigo-950 bg-clip-text text-transparent group-hover:opacity-95 transition">MENTARI</span>
                 </a>
 
                 <nav class="hidden items-center gap-8 text-sm font-semibold text-slate-600 md:flex">
@@ -90,7 +92,7 @@
                 </nav>
 
                 <div class="flex items-center gap-3">
-                    <a href="/admin" class="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-pink-500 to-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-indigo-500/20 transition duration-300 hover:opacity-95 hover:shadow-indigo-500/35 hover:-translate-y-0.5">
+                    <a href="/admin" class="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-pink-500 to-indigo-600 px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-indigo-500/20 transition duration-300 hover:opacity-95 hover:shadow-indigo-500/35 hover:-translate-y-0.5 whitespace-nowrap">
                         Masuk Admin
                     </a>
                 </div>
@@ -100,8 +102,8 @@
         <!-- HERO SECTION -->
         <section class="relative overflow-hidden pt-12 pb-24 lg:pt-20">
             <div class="mx-auto max-w-7xl px-6">
-                <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
-                    
+                <div class="grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-12">
+
                     <!-- Left Column (Text & CTAs) -->
                     <div class="lg:col-span-7 space-y-6 text-left relative z-10">
                         <div class="inline-flex items-center gap-2 rounded-full bg-pink-50 px-4 py-1.5 text-xs font-semibold text-pink-600 ring-1 ring-pink-500/10">
@@ -112,7 +114,7 @@
                             Screening Awal & Dukungan Kesehatan Mental
                         </div>
 
-                        <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl leading-[1.1]">
+                        <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl leading-[1.1]">
                             Menyinari Jiwa,<br/>
                             <span class="gradient-text">Menggapai Potensi Terbaik</span>
                         </h1>
@@ -135,7 +137,7 @@
                     </div>
 
                     <!-- Right Column (Hero Image Graphic - Constrained Height) -->
-                    <div class="lg:col-span-5 relative">
+                    <div class="lg:col-span-5 relative overflow-hidden lg:overflow-visible p-2">
                         <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-pink-500 to-indigo-500 opacity-25 blur-2xl"></div>
                         <div class="relative overflow-hidden rounded-2xl border border-slate-200/50 shadow-2xl transition duration-500 hover:scale-[1.02] max-h-[340px] sm:max-h-[380px] lg:max-h-[420px] w-full">
                             <img src="{{ asset('images/mentari-hero-kids.png') }}" alt="Pendampingan Kesehatan Mental Remaja MENTARI" class="w-full h-[320px] sm:h-[380px] lg:h-[420px] object-cover object-top block">
@@ -162,7 +164,7 @@
                             <p class="mt-0.5 text-xs text-slate-400">Screening terstandarisasi untuk mendeteksi kecemasan, stres & depresi.</p>
                         </div>
                     </div>
-                    
+
                     <div class="flex items-start gap-4 py-6 sm:py-0 sm:px-8">
                         <div class="size-12 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-500 shrink-0 shadow-sm">
                             <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -195,7 +197,7 @@
         <!-- FEATURES SECTION -->
         <section id="fitur" class="py-20 relative overflow-hidden">
             <div class="mx-auto max-w-7xl px-6">
-                
+
                 <!-- Section Header -->
                 <div class="max-w-3xl mb-10">
                     <p class="text-xs font-bold uppercase tracking-widest text-pink-500">Fitur Utama</p>
@@ -209,7 +211,7 @@
 
                 <!-- Feature Grid -->
                 <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4 xl:gap-5">
-                    
+
                     <!-- Card 1 -->
                     <article class="glow-hover glass-card rounded-xl p-5 shadow-sm transition hover:border-pink-200">
                         <div class="flex items-center justify-between gap-3 mb-4">
@@ -414,7 +416,7 @@
         <section id="alur" class="py-24 bg-white/70 backdrop-blur-md relative z-10 border-y border-slate-100">
             <div class="mx-auto max-w-7xl px-6">
                 <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
-                    
+
                     <!-- Text Info Left -->
                     <div class="lg:col-span-5 space-y-6">
                         <p class="text-xs font-bold uppercase tracking-widest text-pink-500">Alur Pendampingan</p>
@@ -435,7 +437,7 @@
 
                     <!-- Steps Timeline Right -->
                     <div class="lg:col-span-7 space-y-8 relative before:absolute before:left-6 before:top-2 before:bottom-2 before:w-[2px] before:bg-slate-100">
-                        
+
                         <!-- Step 1 -->
                         <div class="relative pl-14 group">
                             <div class="absolute left-3 top-1.5 flex size-7 items-center justify-center rounded-full bg-white ring-4 ring-pink-50 text-xs font-bold text-pink-500 transition group-hover:scale-110 shadow-sm">
@@ -482,7 +484,7 @@
 
             <div class="mx-auto max-w-7xl px-6">
                 <div class="grid gap-16 lg:grid-cols-12 lg:items-center">
-                    
+
                     <!-- Left info -->
                     <div class="lg:col-span-5 space-y-6">
                         <span class="inline-flex items-center gap-2 rounded-full bg-indigo-500/10 px-4 py-1.5 text-xs font-semibold text-indigo-400 ring-1 ring-indigo-400/20">
@@ -529,7 +531,7 @@
                                         <span class="text-[10px] font-semibold text-pink-400 bg-pink-500/10 px-1.5 py-0.5 rounded">Tindak Lanjut</span>
                                     </div>
                                 </div>
-                                
+
                                 <div class="rounded-xl border border-white/5 bg-slate-950/40 p-4">
                                     <p class="text-xs font-semibold text-slate-500">Check-in Mood</p>
                                     <div class="flex items-baseline gap-2 mt-1">
@@ -590,8 +592,8 @@
         <!-- REST API DOCUMENTATION SECTION -->
         <section id="api" class="py-24 relative overflow-hidden">
             <div class="mx-auto max-w-7xl px-6">
-                <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
-                    
+                <div class="grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-12">
+
                     <!-- Text Left -->
                     <div class="lg:col-span-5 space-y-6">
                         <span class="inline-flex items-center gap-2 rounded-full bg-pink-50 px-4 py-1.5 text-xs font-semibold text-pink-600 ring-1 ring-pink-500/10">
@@ -603,7 +605,7 @@
                         <p class="text-slate-500 leading-relaxed text-base">
                             Backend MENTARI menyediakan API endpoint lengkap untuk pertukaran data aplikasi Android/iOS dengan dukungan Laravel Sanctum bearer token authentication.
                         </p>
-                        
+
                         <div class="space-y-3 pt-2">
                             <div class="flex items-center gap-3 text-sm font-semibold text-slate-700">
                                 <span class="flex size-2 rounded-full bg-pink-500"></span>
@@ -623,7 +625,7 @@
                     <!-- Code / IDE Panel Right -->
                     <div class="lg:col-span-7">
                         <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 text-slate-300 shadow-xl font-mono text-sm">
-                            
+
                             <!-- Window header -->
                             <div class="flex items-center justify-between border-b border-slate-800 bg-slate-950 px-5 py-3.5">
                                 <div class="flex items-center gap-2">
