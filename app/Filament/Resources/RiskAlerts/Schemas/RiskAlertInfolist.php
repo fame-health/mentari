@@ -2,7 +2,7 @@
 
 namespace App\Filament\Resources\RiskAlerts\Schemas;
 
-use Filament\Infolists\Components\TextEntry;
+use Filament\Schemas\Components\View;
 use Filament\Schemas\Schema;
 
 class RiskAlertInfolist
@@ -11,27 +11,8 @@ class RiskAlertInfolist
     {
         return $schema
             ->components([
-                TextEntry::make('user.name')
-                    ->label('User'),
-                TextEntry::make('screeningResult.id')
-                    ->label('Screening result')
-                    ->placeholder('-'),
-                TextEntry::make('level')
-                    ->badge(),
-                TextEntry::make('title'),
-                TextEntry::make('message')
+                View::make('filament.resources.risk-alerts.infolists.risk-alert-overview')
                     ->columnSpanFull(),
-                TextEntry::make('recommendation')
-                    ->columnSpanFull(),
-                TextEntry::make('dismissed_at')
-                    ->dateTime()
-                    ->placeholder('-'),
-                TextEntry::make('created_at')
-                    ->dateTime()
-                    ->placeholder('-'),
-                TextEntry::make('updated_at')
-                    ->dateTime()
-                    ->placeholder('-'),
             ]);
     }
 }
