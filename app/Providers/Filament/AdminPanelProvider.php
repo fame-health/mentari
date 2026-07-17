@@ -33,6 +33,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName('MENTARI')
+            ->favicon(asset('favicon.ico'))
             ->colors([
                 'primary' => Color::Pink,
                 'danger' => Color::Red,
