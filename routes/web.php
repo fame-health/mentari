@@ -2,12 +2,28 @@
 
 use App\Http\Controllers\Admin\AnalysisResultExportController;
 use App\Http\Controllers\Admin\SchoolScreeningExportController;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
+use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 Route::get('/', function () {
     $schools = \App\Models\School::orderBy('name')->get();
     return view('welcome', compact('schools'));
 });
+
+Route::get('/privacy', function () {
+    return view('privacy', [
+        'appName' => config('app.name', 'MENTARI'),
+        'contactEmail' => 'mentari@mentarimentalhealth.com',
+        'contactPhone' => '082383006989',
+        'lastUpdated' => '22 Mei 2024',
+    ]);
+})->withoutMiddleware([
+    StartSession::class,
+    ShareErrorsFromSession::class,
+    ValidateCsrfToken::class,
+])->name('privacy');
 
 Route::middleware('auth')->prefix('admin/screening-results/school/{school}')->group(function (): void {
     Route::get('/export/pdf', [SchoolScreeningExportController::class, 'pdf'])

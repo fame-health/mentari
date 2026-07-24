@@ -69,6 +69,31 @@
     </div>
 
     <main class="relative">
+        <!-- TOP INFO BAR -->
+        <div class="bg-slate-900 text-white/70 text-[10px] sm:text-xs py-1.5 sm:py-2 border-b border-white/5">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 flex justify-between items-center">
+                <div class="flex items-center gap-4 sm:gap-6">
+                    <a href="mailto:mentari@mentarimentalhealth.com" class="hover:text-white transition flex items-center gap-1.5">
+                        <svg class="size-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                        <span class="hidden sm:inline">mentari@mentarimentalhealth.com</span>
+                        <span class="sm:hidden">Email</span>
+                    </a>
+                    <a href="tel:082383006989" class="hover:text-white transition flex items-center gap-1.5">
+                        <svg class="size-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                        </svg>
+                        <span>082383006989</span>
+                    </a>
+                </div>
+                <div class="hidden sm:flex items-center gap-4">
+                    <span class="opacity-50">Support 24/7</span>
+                    <a href="{{ route('privacy') }}" class="hover:text-pink-400 transition font-medium">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+
         <!-- HEADER / NAVIGATION -->
         <header class="sticky top-0 z-50 glass-nav transition-all duration-300">
             <div class="mx-auto flex w-full max-w-7xl items-center justify-between px-4 sm:px-6 py-3 sm:py-4">
@@ -88,7 +113,6 @@
                     <a href="#alur" class="transition hover:text-pink-500">Alur</a>
                     <a href="#sekolah" class="transition hover:text-pink-500">Sekolah</a>
                     <a href="#admin" class="transition hover:text-indigo-600">Dashboard</a>
-                    <a href="#api" class="transition hover:text-indigo-600">API</a>
                 </nav>
 
                 <div class="flex items-center gap-3">
@@ -500,9 +524,6 @@
                             <a href="/admin" class="inline-flex items-center justify-center rounded-xl bg-pink-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-pink-500/20 transition hover:bg-pink-600 hover:-translate-y-0.5">
                                 Akses Dashboard Admin
                             </a>
-                            <a href="#api" class="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 px-5 py-3 text-sm font-bold transition hover:-translate-y-0.5">
-                                Pelajari REST API
-                            </a>
                         </div>
                     </div>
 
@@ -588,95 +609,6 @@
                 </div>
             </div>
         </section>
-
-        <!-- REST API DOCUMENTATION SECTION -->
-        <section id="api" class="py-24 relative overflow-hidden">
-            <div class="mx-auto max-w-7xl px-6">
-                <div class="grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-12">
-
-                    <!-- Text Left -->
-                    <div class="lg:col-span-5 space-y-6">
-                        <span class="inline-flex items-center gap-2 rounded-full bg-pink-50 px-4 py-1.5 text-xs font-semibold text-pink-600 ring-1 ring-pink-500/10">
-                            Akses Pengembang
-                        </span>
-                        <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl leading-tight">
-                            REST API Siap Integrasi Mobile App.
-                        </h2>
-                        <p class="text-slate-500 leading-relaxed text-base">
-                            Backend MENTARI menyediakan API endpoint lengkap untuk pertukaran data aplikasi Android/iOS dengan dukungan Laravel Sanctum bearer token authentication.
-                        </p>
-
-                        <div class="space-y-3 pt-2">
-                            <div class="flex items-center gap-3 text-sm font-semibold text-slate-700">
-                                <span class="flex size-2 rounded-full bg-pink-500"></span>
-                                Autentikasi Keamanan Bearer Token
-                            </div>
-                            <div class="flex items-center gap-3 text-sm font-semibold text-slate-700">
-                                <span class="flex size-2 rounded-full bg-indigo-500"></span>
-                                Format Output Data Terstruktur JSON
-                            </div>
-                            <div class="flex items-center gap-3 text-sm font-semibold text-slate-700">
-                                <span class="flex size-2 rounded-full bg-blue-500"></span>
-                                Respon Latency Rendah & Aman
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Code / IDE Panel Right -->
-                    <div class="lg:col-span-7">
-                        <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 text-slate-300 shadow-xl font-mono text-sm">
-
-                            <!-- Window header -->
-                            <div class="flex items-center justify-between border-b border-slate-800 bg-slate-950 px-5 py-3.5">
-                                <div class="flex items-center gap-2">
-                                    <span class="size-3 rounded-full bg-pink-500"></span>
-                                    <span class="size-3 rounded-full bg-yellow-500"></span>
-                                    <span class="size-3 rounded-full bg-green-500"></span>
-                                </div>
-                                <span class="text-xs text-slate-500">api_endpoints.sh</span>
-                            </div>
-
-                            <!-- Code space -->
-                            <div class="p-6 space-y-4 overflow-x-auto">
-                                <div>
-                                    <span class="text-pink-400">BASE_URL</span>
-                                    <span class="text-slate-400">=</span>
-                                    <span class="text-emerald-400">"http://127.0.0.1:8000/api/v1"</span>
-                                </div>
-                                <div class="space-y-2">
-                                    <div class="flex items-center gap-4">
-                                        <span class="rounded bg-indigo-500/10 px-2 py-0.5 text-xs font-bold text-indigo-400">GET</span>
-                                        <span class="text-slate-400">/schools</span>
-                                        <span class="text-slate-500 text-xs ml-auto"># Ambil daftar sekolah terdaftar</span>
-                                    </div>
-                                    <div class="flex items-center gap-4">
-                                        <span class="rounded bg-pink-500/10 px-2 py-0.5 text-xs font-bold text-pink-400">POST</span>
-                                        <span class="text-slate-400">/auth/login</span>
-                                        <span class="text-slate-500 text-xs ml-auto"># Login siswa & peroleh token</span>
-                                    </div>
-                                    <div class="flex items-center gap-4">
-                                        <span class="rounded bg-indigo-500/10 px-2 py-0.5 text-xs font-bold text-indigo-400">GET</span>
-                                        <span class="text-slate-400">/dashboard</span>
-                                        <span class="text-slate-500 text-xs ml-auto"># Ambil ringkasan status siswa</span>
-                                    </div>
-                                    <div class="flex items-center gap-4">
-                                        <span class="rounded bg-pink-500/10 px-2 py-0.5 text-xs font-bold text-pink-400">POST</span>
-                                        <span class="text-slate-400">/screening/results</span>
-                                        <span class="text-slate-500 text-xs ml-auto"># Kirim data jawaban DASS-21</span>
-                                    </div>
-                                    <div class="flex items-center gap-4">
-                                        <span class="rounded bg-indigo-500/10 px-2 py-0.5 text-xs font-bold text-indigo-400">GET</span>
-                                        <span class="text-slate-400">/risk-alerts</span>
-                                        <span class="text-slate-500 text-xs ml-auto"># Peroleh riwayat peringatan stres</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
     </main>
 
     <!-- FOOTER -->
@@ -690,8 +622,8 @@
                     <span class="font-extrabold text-slate-900 tracking-tight">MENTARI</span>
                 </div>
                 <div class="flex flex-col md:flex-row gap-4 md:gap-8">
-                    <p>Dashboard: <a class="font-bold text-pink-500 hover:underline" href="/admin">http://127.0.0.1:8000/admin</a></p>
-                    <p>API Base: <span class="font-bold text-slate-800">http://127.0.0.1:8000/api/v1</span></p>
+                    <p>Dashboard: <a class="font-bold text-pink-500 hover:underline" href="/admin">Panel Admin</a></p>
+                    <p><a class="font-bold text-indigo-500 hover:underline" href="{{ route('privacy') }}">Kebijakan Privasi</a></p>
                 </div>
                 <p class="text-xs text-slate-400">&copy; {{ date('Y') }} MENTARI. Platform Kesehatan Mental & Dukungan Siswa.</p>
             </div>
