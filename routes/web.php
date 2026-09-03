@@ -12,6 +12,18 @@ Route::get('/', function () {
     return view('welcome', compact('schools'));
 });
 
+Route::get('/downloads/app-debug.apk', function () {
+    $path = public_path('downloads/app-debug.apk');
+
+    if (! file_exists($path)) {
+        abort(404, 'File APK tidak ditemukan di server.');
+    }
+
+    return response()->download($path, 'Mentari-App-Debug.apk', [
+        'Content-Type' => 'application/vnd.android.package-archive',
+    ]);
+})->name('download.apk');
+
 Route::get('/privacy', function () {
     return view('privacy', [
         'appName' => config('app.name', 'MENTARI'),
