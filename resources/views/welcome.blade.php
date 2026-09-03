@@ -158,7 +158,7 @@
                                 <svg class="mr-2 size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                                 </svg>
-                                Download Aplikasi
+                                Download Aplikasi (Release)
                             </a>
                             <a href="#fitur" class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white/70 backdrop-blur-md px-6 py-4 text-base font-bold text-slate-700 shadow-sm transition hover:bg-slate-50 hover:border-slate-300 hover:-translate-y-0.5">
                                 Lihat Fitur Utama

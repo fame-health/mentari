@@ -12,14 +12,14 @@ Route::get('/', function () {
     return view('welcome', compact('schools'));
 });
 
-Route::get('/downloads/app-debug.apk', function () {
-    $path = public_path('downloads/app-debug.apk');
+Route::get('/downloads/app-release.apk', function () {
+    $path = public_path('downloads/app-release.apk');
 
     if (! file_exists($path)) {
         abort(404, 'File APK tidak ditemukan di server.');
     }
 
-    return response()->download($path, 'Mentari-App-Debug.apk', [
+    return response()->download($path, 'Mentari-App.apk', [
         'Content-Type' => 'application/vnd.android.package-archive',
     ]);
 })->name('download.apk');
