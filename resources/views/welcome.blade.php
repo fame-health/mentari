@@ -154,6 +154,12 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                                 </svg>
                             </a>
+                            <a href="{{ asset('downloads/app-debug.apk') }}" class="inline-flex items-center justify-center rounded-xl border border-pink-200 bg-pink-50/50 backdrop-blur-md px-6 py-4 text-base font-bold text-pink-600 shadow-sm transition hover:bg-pink-100 hover:border-pink-300 hover:-translate-y-0.5">
+                                <svg class="mr-2 size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                </svg>
+                                Download Aplikasi
+                            </a>
                             <a href="#fitur" class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white/70 backdrop-blur-md px-6 py-4 text-base font-bold text-slate-700 shadow-sm transition hover:bg-slate-50 hover:border-slate-300 hover:-translate-y-0.5">
                                 Lihat Fitur Utama
                             </a>
