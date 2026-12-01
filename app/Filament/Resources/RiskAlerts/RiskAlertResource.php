@@ -18,6 +18,8 @@ class RiskAlertResource extends Resource
 {
     protected static ?string $model = RiskAlert::class;
 
+    protected static bool $shouldRegisterNavigation = false;
+
     protected static ?string $modelLabel = 'Alert Risiko';
 
     protected static ?string $pluralModelLabel = 'Alert Risiko';
