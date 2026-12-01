@@ -46,6 +46,7 @@ class AuthController extends Controller
             'avatar_initial' => Str::upper(Str::substr($validated['name'], 0, 1)),
         ]);
         $this->dailyStreakService->recordActivity($user);
+        $this->setScreeningAccessState($user);
 
         return response()->json([
             'message' => 'Registrasi berhasil.',
@@ -73,6 +74,7 @@ class AuthController extends Controller
         }
 
         $this->dailyStreakService->recordActivity($user);
+        $this->setScreeningAccessState($user);
 
         $deviceName = $validated['device_name'] ?? 'android';
         $user->tokens()->where('name', $deviceName)->delete();
@@ -88,8 +90,11 @@ class AuthController extends Controller
 
     public function me(Request $request): JsonResponse
     {
+        $user = $request->user()->load(['school', 'classroom']);
+        $this->setScreeningAccessState($user);
+
         return response()->json([
-            'data' => $request->user()->load(['school', 'classroom']),
+            'data' => $user,
         ]);
     }
 
@@ -118,9 +123,12 @@ class AuthController extends Controller
 
         $user->update($validated);
 
+        $user = $user->fresh()->load(['school', 'classroom']);
+        $this->setScreeningAccessState($user);
+
         return response()->json([
             'message' => 'Profil berhasil diperbarui.',
-            'data' => $user->fresh()->load(['school', 'classroom']),
+            'data' => $user,
         ]);
     }
 
@@ -137,13 +145,20 @@ class AuthController extends Controller
         $request->user()->update([
             'classroom_id' => $validated['classroom_id'],
         ]);
+        $user = $request->user()->fresh()->load(['school', 'classroom']);
+        $this->setScreeningAccessState($user);
 
         return response()->json([
             'message' => 'Kelas berhasil diperbarui.',
             'data' => [
-                'user' => $request->user()->fresh()->load(['school', 'classroom']),
+                'user' => $user,
             ],
         ]);
+    }
+
+    private function setScreeningAccessState(User $user): void
+    {
+        $user->setAttribute('can_take_screening', $user->canTakeScreeningToday());
     }
 
     public function changePassword(Request $request): JsonResponse

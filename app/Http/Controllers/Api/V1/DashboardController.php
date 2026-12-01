@@ -34,6 +34,8 @@ class DashboardController extends Controller
             $latestScreening->setAttribute('analysis', $screeningAnalysis);
         }
 
+        $user->setAttribute('can_take_screening', $user->canTakeScreeningToday());
+
         return response()->json([
             'data' => [
                 'user' => $user->load('school'),

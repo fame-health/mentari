@@ -102,4 +102,50 @@ class ScreeningApiTest extends TestCase
         $this->assertDatabaseCount('screening_results', 2);
         $this->assertFalse($user->fresh()->can_take_screening);
     }
+
+    public function test_screening_access_reopens_the_next_day_automatically(): void
+    {
+        Sanctum::actingAs($user = User::factory()->create([
+            'role' => 'student',
+            'can_take_screening' => false,
+        ]));
+        $user->screeningResults()->create([
+            'taken_at' => now()->subDay(),
+            'depression_score' => 2,
+            'depression_severity' => 'normal',
+            'anxiety_score' => 2,
+            'anxiety_severity' => 'normal',
+            'stress_score' => 2,
+            'stress_severity' => 'normal',
+            'summary' => 'Hasil screening kemarin.',
+        ]);
+        $question = ScreeningQuestion::create([
+            'number' => 1,
+            'scale' => 'depression',
+            'text' => 'Pertanyaan screening harian',
+            'sort_order' => 1,
+            'is_active' => true,
+        ]);
+        $payload = [
+            'answers' => [
+                ['question_id' => $question->id, 'score' => 1],
+            ],
+        ];
+
+        $this->getJson('/api/v1/auth/me')
+            ->assertOk()
+            ->assertJsonPath('data.can_take_screening', true);
+
+        $this->getJson('/api/v1/dashboard')
+            ->assertOk()
+            ->assertJsonPath('data.user.can_take_screening', true);
+
+        $this->postJson('/api/v1/screening/results', $payload)->assertCreated();
+
+        $this->postJson('/api/v1/screening/results', $payload)
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('screening');
+
+        $this->assertDatabaseCount('screening_results', 2);
+    }
 }

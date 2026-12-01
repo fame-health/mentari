@@ -52,6 +52,16 @@ class AdminScreeningAccessTest extends TestCase
             'level' => 'X',
             'can_take_screening' => false,
         ]);
+        $student->screeningResults()->create([
+            'taken_at' => now(),
+            'depression_score' => 2,
+            'depression_severity' => 'normal',
+            'anxiety_score' => 2,
+            'anxiety_severity' => 'normal',
+            'stress_score' => 2,
+            'stress_severity' => 'normal',
+            'summary' => 'Hasil screening hari ini.',
+        ]);
 
         $component = Livewire::actingAs($admin)
             ->test(ListUsers::class);

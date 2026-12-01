@@ -42,6 +42,7 @@ class UsersTable
                     ->color(fn (string $state): string => $state === 'admin' ? 'primary' : 'info'),
                 TextColumn::make('can_take_screening')
                     ->label('Akses Screening')
+                    ->state(fn (User $record): bool => $record->canTakeScreeningToday())
                     ->badge()
                     ->formatStateUsing(fn (bool $state, User $record): string => match (true) {
                         $record->role !== 'student' => 'Tidak berlaku',
@@ -91,7 +92,7 @@ class UsersTable
                     ->requiresConfirmation()
                     ->modalHeading('Kasih akses screening lagi?')
                     ->modalDescription('Siswa dapat mengisi screening satu kali lagi. Riwayat hasil sebelumnya tetap tersimpan.')
-                    ->visible(fn (User $record): bool => auth()->user()?->role === 'admin' && $record->role === 'student' && ! $record->can_take_screening)
+                    ->visible(fn (User $record): bool => auth()->user()?->role === 'admin' && $record->role === 'student' && ! $record->canTakeScreeningToday())
                     ->action(function (User $record): void {
                         abort_unless(auth()->user()?->role === 'admin', 403);
 

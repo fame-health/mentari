@@ -60,9 +60,9 @@ class ScreeningController extends Controller
         $result = DB::transaction(function () use ($request, $validated, $questions) {
             $user = User::query()->lockForUpdate()->findOrFail($request->user()->id);
 
-            if (! $user->can_take_screening) {
+            if (! $user->canTakeScreeningToday()) {
                 throw ValidationException::withMessages([
-                    'screening' => ['Screening hanya dapat dilakukan satu kali. Hubungi admin untuk membuka akses tes ulang.'],
+                    'screening' => ['Screening hanya dapat dilakukan satu kali sehari. Akses akan terbuka kembali besok atau dapat dibuka oleh admin.'],
                 ]);
             }
 

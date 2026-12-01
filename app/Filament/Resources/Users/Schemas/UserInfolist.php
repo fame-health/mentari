@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Users\Schemas;
 
+use App\Models\User;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Schema;
 
@@ -30,6 +31,7 @@ class UserInfolist
                     ->numeric(),
                 TextEntry::make('can_take_screening')
                     ->label('Akses Screening')
+                    ->state(fn (User $record): bool => $record->canTakeScreeningToday())
                     ->badge()
                     ->formatStateUsing(fn (bool $state): string => $state ? 'Boleh Tes' : 'Sudah Tes')
                     ->color(fn (bool $state): string => $state ? 'success' : 'gray'),

@@ -2,14 +2,20 @@
 
 namespace Filament\Forms\Components;
 
+use BackedEnum;
 use Closure;
 use Filament\Actions\Action;
+use Filament\Forms\View\FormsIconAlias;
 use Filament\Schemas\Components\StateCasts\Contracts\StateCast;
 use Filament\Schemas\Components\StateCasts\OptionsArrayStateCast;
 use Filament\Schemas\Components\StateCasts\OptionStateCast;
+use Filament\Support\Components\Contracts\HasEmbeddedView;
 use Filament\Support\Enums\IconPosition;
+use Filament\Support\Facades\FilamentIcon;
 use Filament\Support\Icons\Heroicon;
 use Filament\Support\Services\RelationshipJoiner;
+use Filament\Support\View\ComponentAttributeBag as FilamentComponentAttributeBag;
+use Filament\Support\View\Components\BadgeComponent;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Collection;
@@ -26,18 +32,19 @@ use Illuminate\Support\Str;
 use LogicException;
 use Znck\Eloquent\Relations\BelongsToThrough;
 
-class ModalTableSelect extends Field
+class ModalTableSelect extends Field implements HasEmbeddedView
 {
-    use Concerns\CanLimitItemsLength;
+    use Concerns\CanLimitItemsCount;
     use Concerns\HasPivotData;
     use Concerns\HasPlaceholder;
 
-    /**
-     * @var view-string
-     */
-    protected string $view = 'filament-forms::components.modal-table-select';
+    protected ?string $publishedViewOverrideCheckPath = 'filament-forms::components.modal-table-select';
 
     protected ?Model $cachedSelectedRecord = null;
+
+    protected mixed $cachedSelectedRecordState = null;
+
+    protected ?string $cachedSelectedRecordStatePath = null;
 
     protected bool | Closure $isMultiple = false;
 
@@ -54,6 +61,8 @@ class ModalTableSelect extends Field
     protected string | Closure | null $relationship = null;
 
     protected ?Closure $modifyRelationshipQueryUsing = null;
+
+    protected bool $shouldUseLoadedRelationshipForSelectedRecords = true;
 
     protected string | Closure | null $tableConfiguration = null;
 
@@ -73,6 +82,8 @@ class ModalTableSelect extends Field
     protected function setUp(): void
     {
         parent::setUp();
+
+        $this->prohibited(static fn (ModalTableSelect $component): bool => filled($component->getRawState()) && blank($component->getState()));
 
         $this->registerActions([
             fn (ModalTableSelect $component): Action => $component->getSelectAction(),
@@ -110,7 +121,7 @@ class ModalTableSelect extends Field
             ->slideOver()
             ->modalHeading($this->getLabel())
             ->modalSubmitActionLabel(__('filament-forms::components.modal_table_select.actions.select.actions.select.label'))
-            ->icon(Heroicon::PencilSquare)
+            ->icon(FilamentIcon::resolve(FormsIconAlias::COMPONENTS_MODAL_TABLE_SELECT_ACTIONS_SELECT) ?? Heroicon::PencilSquare)
             ->iconPosition(IconPosition::After)
             ->fillForm(['selection' => $this->getState()])
             ->schema([$this->getTableSelect()])
@@ -128,7 +139,10 @@ class ModalTableSelect extends Field
             ]) ?? $action;
         }
 
-        return $action;
+        return $action->extraAttributes(
+            fn (): array => ['aria-describedby' => $this->getAccessibilityAttributes()['aria-describedby']],
+            merge: true,
+        );
     }
 
     public function getTableSelect(): TableSelect
@@ -291,6 +305,7 @@ class ModalTableSelect extends Field
 
         if (
             (! $this->modifyRelationshipQueryUsing) &&
+            $this->shouldUseLoadedRelationshipForSelectedRecords &&
             ($relationship instanceof BelongsTo)
         ) {
             $record = $this->getRecord();
@@ -300,10 +315,11 @@ class ModalTableSelect extends Field
                 $record->relationLoaded($this->getRelationshipName())
             ) {
                 $relatedRecord = $record->getRelationValue($this->getRelationshipName());
+                $relatedKey = $relatedRecord?->getAttribute($relationship->getOwnerKeyName());
 
                 if (
                     ($relatedRecord instanceof Model) &&
-                    ((string) $relatedRecord->getAttribute($relationship->getOwnerKeyName()) === (string) $state)
+                    ((string) (($relatedKey instanceof BackedEnum) ? $relatedKey->value : $relatedKey) === (string) $state)
                 ) {
                     return $relatedRecord;
                 }
@@ -314,7 +330,9 @@ class ModalTableSelect extends Field
 
         $relationshipQuery = app(RelationshipJoiner::class)->prepareQueryForNoConstraints($relationship);
 
-        $relationshipQuery->where($this->getQualifiedRelatedKeyNameForRelationship($relationship), $state);
+        $qualifiedRelatedKeyName = $this->getQualifiedRelatedKeyNameForRelationship($relationship);
+
+        $relationshipQuery->where($qualifiedRelatedKeyName, $state);
 
         if ($this->modifyRelationshipQueryUsing) {
             $relationshipQuery = $this->evaluate($this->modifyRelationshipQueryUsing, [
@@ -323,7 +341,14 @@ class ModalTableSelect extends Field
             ]) ?? $relationshipQuery;
         }
 
-        return $relationshipQuery->first();
+        $record = $relationshipQuery->first();
+        $relatedKey = $record?->getAttribute(Str::afterLast($qualifiedRelatedKeyName, '.'));
+
+        if ((! $record) || ((string) (($relatedKey instanceof BackedEnum) ? $relatedKey->value : $relatedKey) !== (string) $state)) {
+            return null;
+        }
+
+        return $record;
     }
 
     /**
@@ -338,6 +363,7 @@ class ModalTableSelect extends Field
 
         if (
             (! $this->modifyRelationshipQueryUsing) &&
+            $this->shouldUseLoadedRelationshipForSelectedRecords &&
             ($record instanceof Model) &&
             $record->relationLoaded($relationshipName) &&
             (
@@ -772,15 +798,26 @@ class ModalTableSelect extends Field
 
     public function getSelectedRecord(): ?Model
     {
-        if ($this->cachedSelectedRecord) {
+        $state = $this->getState();
+        $statePath = $this->getStatePath();
+
+        if (
+            $this->cachedSelectedRecord &&
+            ($this->cachedSelectedRecordState === $state) &&
+            ($this->cachedSelectedRecordStatePath === $statePath)
+        ) {
             return $this->cachedSelectedRecord;
         }
 
-        if (blank($this->getState())) {
-            return null;
+        if (blank($state)) {
+            return $this->cachedSelectedRecord = null;
         }
 
-        return $this->cachedSelectedRecord = $this->evaluate($this->getSelectedRecordUsing);
+        $this->cachedSelectedRecord = $this->evaluate($this->getSelectedRecordUsing);
+        $this->cachedSelectedRecordState = $state;
+        $this->cachedSelectedRecordStatePath = $statePath;
+
+        return $this->cachedSelectedRecord;
     }
 
     public function hasRelationship(): bool
@@ -828,10 +865,28 @@ class ModalTableSelect extends Field
         }
 
         if ($this->isMultiple()) {
-            return array_keys($this->getOptionLabels(withDefaults: false));
+            $shouldUseLoadedRelationshipForSelectedRecords = $this->shouldUseLoadedRelationshipForSelectedRecords;
+            $this->shouldUseLoadedRelationshipForSelectedRecords = false;
+
+            try {
+                return array_keys($this->getOptionLabels(withDefaults: false));
+            } finally {
+                $this->shouldUseLoadedRelationshipForSelectedRecords = $shouldUseLoadedRelationshipForSelectedRecords;
+            }
         }
 
-        return blank($this->getOptionLabel(withDefault: false)) ? [] : null;
+        $this->cachedSelectedRecord = null;
+        $this->cachedSelectedRecordState = null;
+        $this->cachedSelectedRecordStatePath = null;
+
+        $shouldUseLoadedRelationshipForSelectedRecords = $this->shouldUseLoadedRelationshipForSelectedRecords;
+        $this->shouldUseLoadedRelationshipForSelectedRecords = false;
+
+        try {
+            return blank($this->getOptionLabel(withDefault: false)) ? [] : null;
+        } finally {
+            $this->shouldUseLoadedRelationshipForSelectedRecords = $shouldUseLoadedRelationshipForSelectedRecords;
+        }
     }
 
     public function hasInValidationOnMultipleValues(): bool
@@ -897,5 +952,99 @@ class ModalTableSelect extends Field
         }
 
         return [app(OptionStateCast::class, ['isNullable' => true])];
+    }
+
+    public function toEmbeddedHtml(): string
+    {
+        $extraAttributes = $this->getExtraAttributes();
+        $id = $this->getId();
+        $isDisabled = $this->isDisabled();
+        $isMultiple = $this->isMultiple();
+        $hasBadges = $this->hasBadges();
+        $badgeColor = $this->getBadgeColor();
+
+        $optionLabel = $isMultiple ? null : $this->getOptionLabel();
+        $optionLabels = $isMultiple ? $this->getOptionLabels() : [];
+        $placeholder = $this->getPlaceholder();
+
+        $attributes = (new FilamentComponentAttributeBag)
+            ->merge([
+                'aria-labelledby' => "{$id}-label",
+                'id' => $id,
+                'role' => 'group',
+            ], escape: false)
+            ->merge($extraAttributes, escape: false)
+            ->merge(['aria-describedby' => $this->getAccessibilityAttributes()['aria-describedby'] ?? null], escape: false)
+            ->class([
+                'fi-fo-modal-table-select',
+                'fi-fo-modal-table-select-disabled' => $isDisabled,
+                'fi-fo-modal-table-select-multiple' => $isMultiple,
+            ]);
+
+        ob_start(); ?>
+
+        <div <?= $attributes->toHtml() ?>>
+            <?php if (((! $isMultiple) && filled($optionLabel)) || ($isMultiple && filled($optionLabels))) { ?>
+                <?php if ($isMultiple && $hasBadges) { ?>
+                    <div class="fi-fo-modal-table-select-badges-ctn">
+                        <?php foreach ($optionLabels as $loopOptionLabel) { ?>
+                            <?= $this->generateBadgeHtml($loopOptionLabel, $badgeColor) ?>
+                        <?php } ?>
+                    </div>
+                <?php } else { ?>
+                    <div>
+                        <?php if ($hasBadges) { ?>
+                            <?= $this->generateBadgeHtml($optionLabel, $badgeColor) ?>
+                        <?php } elseif ($isMultiple) { ?>
+                            <?php $isLastOption = false; ?>
+                            <?php $optionLabelKeys = array_keys($optionLabels); ?>
+                            <?php $optionLabelLastKey = end($optionLabelKeys); ?>
+                            <?php foreach ($optionLabels as $optionLabelKey => $loopOptionLabel) { ?>
+                                <?= e($loopOptionLabel) . (($optionLabelKey === $optionLabelLastKey) ? '' : ', ') ?>
+                            <?php } ?>
+                        <?php } else { ?>
+                            <?= e($optionLabel) ?>
+                        <?php } ?>
+                    </div>
+                <?php } ?>
+            <?php } elseif (filled($placeholder)) { ?>
+                <div class="fi-fo-modal-table-select-placeholder">
+                    <?= e($placeholder) ?>
+                </div>
+            <?php } ?>
+
+            <?php if (! $isDisabled) { ?>
+                <div>
+                    <?= $this->getAction('select')->toHtml() ?>
+                </div>
+            <?php } ?>
+        </div>
+
+        <?php return $this->wrapEmbeddedHtml(ob_get_clean(), labelTag: 'div');
+    }
+
+    /**
+     * @internal Never call or override this method. It is not part of the public API and may change in minor and patch releases.
+     */
+    protected function generateBadgeHtml(string | Htmlable $label, ?string $color): string
+    {
+        $attributes = (new FilamentComponentAttributeBag)
+            ->class([
+                'fi-badge',
+                'fi-size-md',
+            ])
+            ->color(BadgeComponent::class, $color ?? 'primary');
+
+        ob_start(); ?>
+
+        <span <?= $attributes->toHtml() ?>>
+            <span class="fi-badge-label-ctn">
+                <span class="fi-badge-label">
+                    <?= e($label) ?>
+                </span>
+            </span>
+        </span>
+
+        <?php return ob_get_clean();
     }
 }

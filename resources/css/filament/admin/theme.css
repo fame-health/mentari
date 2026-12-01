@@ -45,7 +45,32 @@
 .fi-panel-admin .mentari-dashboard .fi-page-content > .fi-sc > .fi-sc.fi-grid-ctn,
 .fi-panel-admin .mentari-dashboard .fi-page-content > .fi-sc > .fi-grid-ctn {
     align-items: start;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 0.65rem;
+}
+
+.fi-panel-admin .mentari-dashboard .fi-wi-stats-overview {
+    grid-column: 1 / -1;
+}
+
+.fi-panel-admin .mentari-dashboard .fi-wi-chart:has([data-chart-type='line']) {
+    grid-column: span 8;
+}
+
+.fi-panel-admin .mentari-dashboard .fi-wi-chart:has([data-chart-type='doughnut']) {
+    grid-column: span 4;
+}
+
+.fi-panel-admin .mentari-dashboard .fi-ta-ctn {
+    grid-column: 1 / -1;
+}
+
+@media (min-width: 640px) and (max-width: 1279px) {
+    .fi-panel-admin .mentari-dashboard .fi-wi-chart:has([data-chart-type='line']),
+    .fi-panel-admin .mentari-dashboard .fi-wi-chart:has([data-chart-type='doughnut']) {
+        grid-column: span 6;
+    }
 }
 
 .fi-panel-admin .mentari-dashboard .fi-wi-chart,
@@ -335,6 +360,12 @@
     .fi-panel-admin .mentari-dashboard .fi-page-header-main-ctn {
         gap: 0.5rem;
         padding-block: 0.5rem;
+    }
+
+    .fi-panel-admin .mentari-dashboard .fi-wi-chart,
+    .fi-panel-admin .mentari-dashboard .fi-wi-chart:has([data-chart-type='line']),
+    .fi-panel-admin .mentari-dashboard .fi-wi-chart:has([data-chart-type='doughnut']) {
+        grid-column: 1 / -1;
     }
 
     .fi-panel-admin .mentari-dashboard-toolbar {

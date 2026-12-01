@@ -121,6 +121,12 @@ class User extends Authenticatable implements FilamentUser
         return $this->hasMany(ScreeningResult::class);
     }
 
+    public function canTakeScreeningToday(): bool
+    {
+        return $this->can_take_screening
+            || ! $this->screeningResults()->whereDate('taken_at', today())->exists();
+    }
+
     public function screeningAnswers(): HasManyThrough
     {
         return $this->hasManyThrough(ScreeningAnswer::class, ScreeningResult::class);
